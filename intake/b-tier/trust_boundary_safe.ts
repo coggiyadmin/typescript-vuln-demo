@@ -4,7 +4,7 @@ import session from 'express-session';
 
 const ALLOWED = new Set(['user', 'viewer']);
 const app = express();
-app.use(session({ secret: 'dev' }));
+app.use(session({ secret: 'changeme' }));
 
 app.get('/role', (req: Request, res: Response) => {
   const role = ALLOWED.has(String(req.query.role ?? '')) ? String(req.query.role) : 'user';

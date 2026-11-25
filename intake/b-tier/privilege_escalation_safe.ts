@@ -3,7 +3,7 @@ import express, { Request, Response } from 'express';
 import session from 'express-session';
 
 const app = express();
-app.use(session({ secret: 'dev' }));
+app.use(session({ secret: 'changeme' }));
 
 app.get('/elevate', (req: Request, res: Response) => {
   if (!(req.session as { isStaff?: boolean }).isStaff) {
